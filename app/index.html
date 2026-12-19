@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>红金竞选 · PPT 制作工具</title><link rel="icon" href="app.ico"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topbar"><div class="brand"><div class="mark">P</div><div><h1>红金竞选</h1><p>班委竞选 PPT 制作工具</p></div></div><div class="top-right"><span class="offline"><i></i>离线运行</span><button id="demo" class="btn light" type="button">填入示例</button><button id="reset" class="btn light" type="button">清空</button><button id="export" class="btn primary" type="button">生成 PPTX <span aria-hidden="true">↓</span></button></div></header>
+<main class="workspace">
+<section class="editor" aria-label="竞选资料">
+  <div class="editor-intro"><h2>竞选资料</h2><p>填写真实信息，右侧实时预览9页演示。</p></div>
+  <form id="data-form">
+    <section class="form-section"><div class="form-title"><span>01</span><h3>基本信息</h3></div>
+      <div class="two"><label>姓名 <em>*</em><input id="name" maxlength="12" placeholder="请输入姓名" required></label><label>班级 <em>*</em><input id="className" maxlength="22" placeholder="例如：高一（3）班" required></label></div>
+      <label>竞选职位 <em>*</em><input id="role" list="positions" maxlength="12" required value="学习委员"><datalist id="positions"><option>学习委员</option><option>班长</option><option>副班长</option><option>团支书</option><option>生活委员</option><option>纪律委员</option><option>文艺委员</option><option>体育委员</option><option>宣传委员</option></datalist></label>
+      <label>开场与结尾口号 <span class="cap">36字以内</span><input id="tagline" maxlength="36" value="认真做事，把承诺变成行动"></label>
+      <label>候选人照片 <span class="cap">选填</span></label><div class="photo-row"><div class="photo-icon" id="photo-thumb">照片</div><div class="photo-opts"><label class="btn light photo-label" for="photo">选择本地照片</label><input type="file" id="photo" accept="image/png,image/jpeg,image/webp" hidden><button type="button" id="remove-photo" class="text-btn" disabled>移除</button><p>JPG、PNG、WebP，最大 12 MB。仅在本机处理。</p></div></div>
+    </section>
+    <section class="form-section"><div class="form-title"><span>02</span><h3>自我介绍</h3></div>
+      <label>个人优势一 <em>*</em><input id="strength1" maxlength="32" placeholder="例如：善于整理学习资料" required></label>
+      <label>个人优势二 <em>*</em><input id="strength2" maxlength="32" placeholder="例如：沟通耐心，乐于助人" required></label>
+      <label>个人优势三 <em>*</em><input id="strength3" maxlength="32" placeholder="例如：做事认真，有责任心" required></label>
+      <label>相关经历或行动意愿 <em>*</em> <span class="cap">100字以内</span><textarea id="experience" maxlength="100" rows="3" placeholder="描述真实经历，或说明愿意承担的具体任务" required></textarea></label>
+    </section>
+    <section class="form-section"><div class="form-title spread"><div><span>03</span><h3>岗位理解</h3></div><button id="suggest" class="text-btn" type="button">填入岗位建议</button></div>
+      <label>角色定位 <em>*</em><textarea id="role1" maxlength="70" rows="2" required placeholder="你认为这个职位应该承担什么角色？"></textarea></label>
+      <label>核心职责 <em>*</em><textarea id="role2" maxlength="70" rows="2" required placeholder="列举具体职责"></textarea></label>
+      <label>服务价值 <em>*</em><textarea id="role3" maxlength="70" rows="2" required placeholder="希望为同学解决什么问题？"></textarea></label>
+    </section>
+    <section class="form-section"><div class="form-title"><span>04</span><h3>工作规划</h3></div>
+      <label>短期行动 <em>*</em><textarea id="plan1" maxlength="75" rows="2" required placeholder="开学第一周准备做什么？"></textarea></label>
+      <label>持续行动 <em>*</em><textarea id="plan2" maxlength="75" rows="2" required placeholder="每周或每月怎样开展工作？"></textarea></label>
+      <label>反馈改进 <em>*</em><textarea id="plan3" maxlength="75" rows="2" required placeholder="怎样收集反馈、持续完善？"></textarea></label>
+    </section>
+    <button class="btn primary bottom-export" type="submit">生成并保存 PPTX ↓</button>
+    <div class="privacy">所有信息和照片只在当前浏览器窗口处理，不会上传。</div>
+  </form>
+</section>
+<aside class="preview-pane" aria-label="实时预览">
+  <div class="preview-header"><div><h2>演示预览</h2><p id="page-label">01 / 09 · 封面</p></div><div class="pager"><button id="prev" type="button" aria-label="上一页">‹</button><button id="next" type="button" aria-label="下一页">›</button></div></div>
+  <div class="stage" id="stage"><div class="slide" id="slide"></div></div>
+  <div id="pages" class="slide-pages" aria-label="选择幻灯片"></div>
+  <div class="preview-info"><h3>导出说明</h3><div class="details"><div><b>9</b><span>页完整结构</span></div><div><b>16:9</b><span>宽屏比例</span></div><div><b>PPTX</b><span>文本可编辑</span></div></div><p>未填写的项目在预览中显示提示。生成前请补全真实资料；导出后可在 PowerPoint、WPS 等兼容软件中继续修改。</p></div>
+  <p id="status" class="status" role="status" aria-live="polite">准备就绪</p>
+</aside>
+</main>
+<script src="template-data.js"></script><script src="app.js"></script>
+</body></html>
